@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <string_view>
+#include <deque>
 
 class Reader;
 class Writer;
@@ -25,6 +26,11 @@ protected:
   // Please add any additional state to the ByteStream here, and not to the Writer and Reader interfaces.
   uint64_t capacity_;
   bool error_ {};
+  std::deque<char> buffer_;
+  uint64_t bytes_written_ {0};
+  uint64_t bytes_read_ {0};
+  bool input_ended_ {false};
+
 };
 
 class Writer : public ByteStream
